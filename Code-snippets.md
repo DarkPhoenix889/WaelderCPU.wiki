@@ -18,4 +18,6 @@ signal bus : std_logic_vector (7 downto 0);
         m_reg when ctrl_mr_out = '1' else
         alu when ctrl_alu_out = '1' else
         mem(mar) when ctrl_ram_out = '1' else
-        (others => '0');```
+        (others => '0');
+```
+---
