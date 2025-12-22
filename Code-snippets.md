@@ -1,8 +1,12 @@
 # Code snippets
-This page is used to explain the vhdl code. The snippets do **not** have a specified order. The entire code will be added as soon as it'll be finished.
+This page is used to explain the vhdl code. The snippets do **not** have a specified order. The entire code will be added as soon as it'll be finished.  
+Jump to the *sections*:  
+[Flags](#flags)  
+[Bus](#bus)  
+[Decoding the Instruction](#decoding-the-instruction)   
 <br>
 
-## Flag declaring
+## Flags 
 ### Output Flags
 Output flags will be set when registers need to send data to the bus. They are required to prevent multiple access of the bus simultaniously.
 ```vhdl
@@ -31,7 +35,7 @@ Input Flags are required in order to be able to write registers. They can also b
 ```  
 <br>
 
-## Declaring the bus
+## Bus
 The signal bus is neccessary for almost every operation of the CPU. It is declared as a signal in vhdl because it doesn't need to save values and is only used internally.  
 Furthermore, the bus can only be written with one value at once - it is not possible that for example the ALU output and the pc-value are on the bus simultaneously. To achieve that, the cpu needs to have flags if and what value is currently on the bus.  <br>  
 ```vhdl
