@@ -1,4 +1,5 @@
-Opcode has 3 fields: xx yyy zzz  
+## Opcode
+The Opcode has 3 fields: xx yyy zzz  
 
 x: type indicator:
 - 00: basic operations without variables
@@ -17,4 +18,8 @@ z: secondary indicator
 - can be vars (currently only ALU und MOV, because they need them for space saving reasons)
 
 under the 00-type yyy and zzz are both only type-indicators
+
+## Registers and Stuff
+
+
 
