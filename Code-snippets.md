@@ -21,3 +21,12 @@ signal bus : std_logic_vector (7 downto 0);
         (others => '0');
 ```
 ---
+
+### Decoding the Instruction
+
+```vhdl
+x  <= IR(7 downto 6);
+y  <= IR(5 downto 3);
+z  <= IR(2 downto 0);
+```
+
