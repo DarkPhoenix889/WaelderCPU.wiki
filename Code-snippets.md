@@ -72,5 +72,25 @@ signal instr : instr_t;
 x <= ir(7 downto 6);  -- Typ
 y <= ir(5 downto 3);  -- DDD / SSS / CCC / ALU-OP
 z <= ir(2 downto 0);  -- Sekundärtyp
+
+case x is
+
+ when "00" =>
+ 
+ end case;
+
+ when "01" =>
+ 
+ end case;
+
+ when "10" =>
+ 
+ end case;
+
+ when "11" =>
+ 
+ end case;
+
+
 ```
 
