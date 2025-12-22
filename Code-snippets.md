@@ -59,8 +59,18 @@ signal bus : std_logic_vector (7 downto 0);
 ## Decoding the Instruction
 
 ```vhdl
-x  <= IR(7 downto 6);
-y  <= IR(5 downto 3);
-z  <= IR(2 downto 0);
+-- Opcode-Felder
+signal ir      : std_logic_vector(7 downto 0);
+signal x       : std_logic_vector(1 downto 0);
+signal y       : std_logic_vector(2 downto 0);
+signal z       : std_logic_vector(2 downto 0);
+
+type instr_t is (
+NOP, RST, INR, DCR, CAL, RET, Ccc, Rcc, JMP, Jcc, PUSH, LOAD, ALU, RLC, RRC, LDR, INP, OUT, MOV);
+signal instr : instr_t;
+
+x <= ir(7 downto 6);  -- Typ
+y <= ir(5 downto 3);  -- DDD / SSS / CCC / ALU-OP
+z <= ir(2 downto 0);  -- Sekundärtyp
 ```
 
