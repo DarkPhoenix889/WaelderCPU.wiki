@@ -94,7 +94,7 @@ case x is
 
 ```
 
-## ALU CTRL - K
+## ALU CTRL - K & R
 ```vhdl
 
 --alu control register
@@ -102,7 +102,7 @@ case x is
 
 --alu decode instruction
 
- case alu_ctrl is:
+ case ctrl_alu is:
   
   when "000" =>
    -- ADD
