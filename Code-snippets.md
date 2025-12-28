@@ -94,3 +94,50 @@ case x is
 
 ```
 
+## ALU CTRL
+```vhdl
+
+--alu control register
+    signal ctrl_alu : std_logic_vector (2 downto 0);
+
+--alu decode instruction
+
+ case alu_ctrl is:
+  
+  when "000" =>
+   -- ADD
+  end case;
+
+  when "001" =>
+   -- SUB
+  end case;
+
+  when "010" =>
+   -- AND
+  end case;
+
+  when "011" =>
+   -- OR
+  end case;
+
+  when "100" =>
+   -- NOT
+  end case;
+
+  when "101" =>
+   -- XOR
+  end case;
+
+  when "110" =>
+   -- COMP
+  end case;
+
+  when "111" =>
+   -- Undefined
+  end case;
+
+
+```
+
+
+
