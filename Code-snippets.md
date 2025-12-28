@@ -7,7 +7,7 @@ Jump to the *sections*:
 <br>
 
 ## Flags 
-### Output Flags
+### Output Flags - R
 Output flags will be set when registers need to send data to the bus. They are required to prevent multiple access of the bus simultaniously.
 ```vhdl
 -- flag declaration --
@@ -26,7 +26,7 @@ Output flags will be set when registers need to send data to the bus. They are r
     signal ctrl_mr_out : in std_logic;      --reg m out (16bit)
 ```  
 
-### Input Flags
+### Input Flags - R
 Input Flags are required in order to be able to write registers. They can also be useful for information what and if a register currently is being written or not.
 ```vhdl
 -- flag declaration --
@@ -35,7 +35,7 @@ Input Flags are required in order to be able to write registers. They can also b
 ```  
 <br>
 
-## Bus
+## Bus - R
 The signal bus is neccessary for almost every operation of the CPU. It is declared as a signal in vhdl because it doesn't need to save values and is only used internally.  
 Furthermore, the bus can only be written with one value at once - it is not possible that for example the ALU output and the pc-value are on the bus simultaneously. To achieve that, the cpu needs to have flags if and what value is currently on the bus.  <br>  
 ```vhdl
@@ -56,7 +56,7 @@ signal bus : std_logic_vector (7 downto 0);
 ```  
 <br>
 
-## Decoding the Instruction
+## Decoding the Instruction - K
 
 ```vhdl
 -- Opcode-Felder
@@ -94,7 +94,7 @@ case x is
 
 ```
 
-## ALU CTRL
+## ALU CTRL - K
 ```vhdl
 
 --alu control register
