@@ -76,7 +76,13 @@ z <= ir(2 downto 0);  -- Sekundärtyp
 case x is
 
  when "00" =>
- 
+       case z is
+        when "000" => instr <= NOP;
+        when "001" => instr <= RST;
+        when "010" => instr <= JMP;
+        when "100" => instr <= CAL;
+        when "101" => instr <= RET;
+      end case;
  end case;
 
  when "01" =>
@@ -89,7 +95,7 @@ case x is
 
  when "11" =>
  
- end case;
+end case;
 
 
 ```
