@@ -66,7 +66,7 @@ signal y       : std_logic_vector(2 downto 0);
 signal z       : std_logic_vector(2 downto 0);
 
 type instr_t is (
-NOP, RST, INR, DCR, CAL, RET, Ccc, Rcc, JMP, Jcc, PUSH, LOAD, ALU, RLC, RRC, LDR, INP, OUT, MOV);
+NOP, RST, INR, DCR, CAL, RET, CCC, RCC, JMP, JCC, PUSH, LOAD, ALU, RLC, RRC, LDR, INP, OUT, MOV);
 signal instr : instr_t;
 
 x <= ir(7 downto 6);  -- Typ
@@ -77,24 +77,48 @@ case x is
 
  when "00" =>
        case z is
-        when "000" => instr <= NOP;
-        when "001" => instr <= RST;
-        when "010" => instr <= JMP;
-        when "100" => instr <= CAL;
-        when "101" => instr <= RET;
+        when "000" =>
+	
+	if y = "000" then
+	instr <= > NOP; end case;
+	elseif y = "001" then
+		if z = "000"
+                instr <= INP; end case;
+		else if z = "001"
+		instr <= OUT; end case;
+	
+        when "001" => instr <= RST;  end case;
+        when "010" => instr <= JMP;  end case;
+        when "100" => instr <= CAL;  end case;
+        when "101" => instr <= RET;  end case;
       end case;
  end case;
 
  when "01" =>
- 
+ 	case z is
+	 when "000" => instr <= INR; end case;
+	 when "001" => instr <= DCR; end case;
+	 when "101" => instr <= PUSH; end case;
+	 when "110" => instr <= LOAD; end case;
+	 when "010" => instr <= RLC; end case;
+	 when "011" => instr <= RRC; end case;
+ 	 when "100" => instr <= LDR; end case;
+	end case;
  end case;
 
  when "10" =>
+  instr <= MOV; 
+ end case;
  
  end case;
 
  when "11" =>
- 
+ 	case z is
+	 when "100" => instr <= CCC; end case;
+ 	 when "101" => instr <= RCC; end case;
+ 	 when "110" => instr <= JCC; end case;
+ 	 when "00X" => instr <= ALU; end case;
+	end case;
 end case;
 
 
