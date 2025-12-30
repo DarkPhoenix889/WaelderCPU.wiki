@@ -62,7 +62,52 @@ Input Flags are required in order to be able to write registers. They can also b
 
 ## Bus - R
 The signal bus is neccessary for almost every operation of the CPU. It is declared as a signal in vhdl because it doesn't need to save values and is only used internally.  
-Furthermore, the bus can only be written with one value at once - it is not possible that for example the ALU output and the pc-value are on the bus simultaneously. To achieve that, the cpu needs to have flags if and what value is currently on the bus.  <br>  
+Furthermore, the bus can only be written with one value at once - it is not possible that for example the ALU output and the pc-value are on the bus simultaneously. To achieve that, the cpu needs to have flags if and what value is currently on the bus.  
+Current code for the bus<br>  
+```vhdl
+ --------------------------bus declaration----------------------------|
+    signal data_bus : std_logic_vector (7 downto 0);
+
+begin
+
+ ------------------------------data bus-------------------------------|
+    process (ctrl_pc_out, ctrl_ir_out, ctrl_ar_out, ctrl_br_out, ctrl_cr_out, ctrl_dr_out, ctrl_er_out, 
+             ctrl_lr_out, ctrl_hr_out, ctrl_alu_out)
+    begin
+    
+        if ctrl_pc_out = '1' then
+            data_bus <= pc;
+        elsif ctrl_ir_out = '1' then
+            data_bus <= ir;
+        elsif ctrl_ar_out = '1' then
+            data_bus <= a_reg;
+        elsif ctrl_br_out = '1' then
+            data_bus <= b_reg;
+        elsif ctrl_cr_out = '1' then
+            data_bus <= c_reg;
+        elsif ctrl_dr_out = '1' then
+            data_bus <= d_reg;
+        elsif ctrl_er_out = '1' then
+            data_bus <= e_reg;
+        elsif ctrl_hr_out = '1' then
+            data_bus <= h_reg;
+        elsif ctrl_lr_out = '1' then
+            data_bus <= l_reg;
+        elsif ctrl_alu_out = '1' then
+            data_bus <= alu_result;
+        else
+        --mem(mar) when ctrl_ram_out = '1' else memory is implemented later on
+        data_bus <= (others => '0');
+        end if;
+    end process;    
+```
+<br>
+
+First prototype of bus - many mistakes such as:
+* conditional signal assignments only work after VHDL 2008
+* You cannot assign signals before the **begin** part of the architecture because that is the part where only signals are declared and not assigned
+* not using a process
+
 ```vhdl
 signal bus : std_logic_vector (7 downto 0);
     bus <= pc when ctrl_pc_out = '1' else
