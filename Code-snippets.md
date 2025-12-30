@@ -1,10 +1,35 @@
 # Code snippets
 This page is used to explain the vhdl code. The snippets do **not** have a specified order. The entire code will be added as soon as it'll be finished.  
 Jump to the *sections*:  
+[Common mistakes](#common-mistakes)  
 [Flags](#flags)  
 [Bus](#bus)  
 [Decoding the Instruction](#decoding-the-instruction)   
 <br>
+
+## Common Mistakes  
+_**"The only real mistake is the one from which we learn nothing"**_ -Eleanor Roosevelt  
+Mistakes are constantly being made by everyone even if we try our best not to do them - here we will be listing our most common mistakes so you _(hopefully)_ will be able to do it correctly without making those mistakes!
+<br>
+
+### F*cking up Architecture - R  
+#### Assigning signals at the wrong place
+One of the most supid mistakes at the beginning was that we were rusty in vhdl and were not only declaring signals in the architecture **before** the begin but also writing processes and assigning signals, variables, etc.  
+This led to a code that was entirely underlined in red and wasn't capable of running a proper linter or synthesis.  
+#### Not using any process  
+Another big mistake was that we weren't sure how and when to use processes so we dodged them completely and you can figure out by yourself how that went down...  
+Anyways after a lot of rereading old code and documentations about vhdl we figured out when to use processes and how we work with them and implement them.  
+#### Wrong process sensitive list  
+Alright this shouldn't be this big of a problem but sadly it was. The sensitive list of a process describes when a process is being called - for example if there is a signal called _ctrl_alu_out_ in the sensitive list, then the process will be called after any change of that signal _ctrl_alu_out_ but we thought it works more like a parameter list of methods such as in C#.  
+<br>  
+
+### Using Code from another version of your coding language - R
+We are using VHDL 2002 in general in our school because there has never been the need for version 2008 or even 2019. However it turns out if you are coding a lot in VHDL and research on the internet without being careful enough you end up writing VHDL 2008 code in your version 2002 projects and run into a lot of problems that you couldn't even imagine would be so time consuming to fix.  
+For example for our bus we wanted to safe space and write cleaner code instead of using a very long if-elsif nesting. So I went on the big world wide web and found Concurrent and conditional signal assignment and instantly implemented it in the code. Vivado was throwing syntax errors which I couldn't figure out how to solve them.  
+Then only after discovering the error message "this construct is only supported in VHDL 1076-2008" I figured out that there are different VHDL versions. After another dive in the internet and discovering that conditional assignments of signals are only after version 2008 I changed the code and now it works perfectly fine. So remember to always read every detail on documentations.
+
+
+<br>  
 
 ## Flags 
 ### Output Flags - R
