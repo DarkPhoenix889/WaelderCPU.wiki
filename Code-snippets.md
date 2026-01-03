@@ -194,6 +194,22 @@ end case;
 
 ```
 
+## CU
+```vhdl
+-- Das Memory Address Register (MAR) speichert die Speicheradresse für den aktuellen Speicherzugriff und entkoppelt Adress- von Datenbus.
+signal mar : std_logic_vector(15 downto 0);
+process(clk)
+begin
+    if rising_edge(clk) then
+        if ctrl_mar_in = '1' then
+            mar <= bus;
+        end if;
+    end if;
+end process;
+
+```
+
+
 ## ALU CTRL - K & R
 ```vhdl
 
