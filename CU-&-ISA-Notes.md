@@ -19,7 +19,32 @@ z: secondary indicator
 
 under the 00-type yyy and zzz are both only type-indicators
 
-## Registers and Stuff
+## CU
+
+### CPU States
+
+S_RESET:
+Initialisiert die CPU nach einem Reset.
+Setzt Program Counter, Register und Flags in einen definierten Startzustand.
+
+S_FETCH_1:
+Legt die Adresse des nächsten Befehls auf den Speicher.
+Operation: PC -> MAR
+
+S_FETCH_2:
+Liest den Opcode aus dem Speicher.
+Operation: RAM -> IR
+
+S_DECODE
+Dekodiert den Opcode im Instruction Register.
+Bestimmt die auszuführende Instruktion und bereitet die Ausführung vor.
+
+S_EXEC_N
+Führt die Verschiedenen Schritte der Instruktion aus.
+
+State-Übergang
+Nach Abschluss der Instruktion wechselt die CPU zurück zu
+S_FETCH_1, um den nächsten Befehl zu laden.
 
 
 
