@@ -19,6 +19,28 @@ z: secondary indicator
 
 under the 00-type yyy and zzz are both only type-indicators
 
+## Registers and Stuff
+
+PC – Program Counter: Speichert die Adresse der nächsten auszuführenden Instruktion und wird im Fetch-Zyklus inkrementiert oder durch Sprungbefehle verändert.
+
+IR – Instruction Register: Enthält den aktuell geladenen Opcode und dient als Eingang für den Instruktionsdecoder.
+
+MAR – Memory Address Register: Hält die Speicheradresse für den aktuellen Lese- oder Schreibzugriff und entkoppelt Adress- und Datenbus.
+
+A, B, C, D, E – General Purpose Register: 8-Bit Register zur Speicherung von Operanden und Zwischenergebnissen für ALU- und Transferoperationen.
+
+H, L – Address Register: Zwei 8-Bit Register, die gemeinsam eine 16-Bit-Adresse bilden und für indirekte Speicherzugriffe verwendet werden.
+
+M – Memory Register (HL): Virtuelles 16-Bit Register bestehend aus H:L, das die aktuell adressierte Speicherstelle repräsentiert.
+
+SP – Stack Pointer: Enthält die Adresse der aktuellen Stackposition und wird bei CALL-, RET-, PUSH- und POP-Befehlen automatisch angepasst.
+
+ALU-Register (ALU_A, ALU_B): Interne Register zur Übergabe der Operanden an die ALU, nicht direkt programmierbar.
+
+Flag-Register: Speichert Statusinformationen der ALU (Zero, Sign, Overflow, Parity, Compare) und wird für bedingte Instruktionen verwendet.
+
+Interner Bus: Gemeinsamer Datenpfad zum Datenaustausch zwischen Registern, ALU und Speicher.
+
 ## CU
 
 ### CPU States
