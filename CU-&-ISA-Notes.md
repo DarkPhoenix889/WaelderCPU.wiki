@@ -27,19 +27,19 @@ PC – Program Counter: Speichert die Adresse der nächsten auszuführenden Inst
 
 IR – Instruction Register: Enthält den aktuell geladenen Opcode und dient als Eingang für den Instruktionsdecoder.
 
-MAR – Memory Address Register: Hält die Speicheradresse für den aktuellen Lese- oder Schreibzugriff und entkoppelt Adress- und Datenbus.
+MAR (+ MAR_L & MAR_H) – Memory Address Register: Hält die Speicheradresse für den aktuellen Lese- oder Schreibzugriff und entkoppelt Adress- und Datenbus.
 
 A, B, C, D, E – General Purpose Register: 8-Bit Register zur Speicherung von Operanden und Zwischenergebnissen für ALU- und Transferoperationen.
 
 H, L – Address Register: Zwei 8-Bit Register, die gemeinsam eine 16-Bit-Adresse bilden und für indirekte Speicherzugriffe verwendet werden.
 
-M – Memory Register (HL): Virtuelles 16-Bit Register bestehend aus H:L, das die aktuell adressierte Speicherstelle repräsentiert.
+M – Memory Register (HL): Virtuelles 16-Bit Register bestehend aus H und L.
 
-SP – Stack Pointer: Enthält die Adresse der aktuellen Stackposition und wird bei CALL-, RET-, PUSH- und POP-Befehlen automatisch angepasst.
+SP – Stack Pointer: Enthält die Adresse der aktuellen Stackposition.
 
 ALU-Register (ALU_A, ALU_B): Interne Register zur Übergabe der Operanden an die ALU, nicht direkt programmierbar.
 
-Flag-Register: Speichert Statusinformationen der ALU (Zero, Sign, Overflow, Parity, Compare) und wird für bedingte Instruktionen verwendet.
+Flag-Register: Speichert Statusinformationen der ALU (Zero, Sign, Overflow, Parity, Compare?) und wird für Conition Instruktionen verwendet.
 
 Interner Bus: Gemeinsamer Datenpfad zum Datenaustausch zwischen Registern, ALU und Speicher.
 
