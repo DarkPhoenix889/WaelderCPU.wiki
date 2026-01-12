@@ -1,3 +1,5 @@
+## Notes
+MAR needs higher and lower part
 ## Opcode
 The Opcode has 3 fields: xx yyy zzz  
 
