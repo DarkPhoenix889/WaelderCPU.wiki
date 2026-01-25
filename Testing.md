@@ -94,7 +94,10 @@ And after that the stimulus can be simulated. We want to cover every possible ou
 <br>  
 
 [Alu complete testbench](#alu-complete-testbench)
+<br>
 
+## PC Simulation
+The PC simulation is rather short because the pc is simply just counting up every clock cycle and set to 0 after a reset.  
 
 
 
@@ -139,6 +142,8 @@ architecture Behavioral of waelderMain_tb is
     -- Signal declarations
     signal clk : std_logic := '0';
     signal reset : std_logic := '0';
+    signal data_in : std_logic_vector(7 downto 0) := (others => '0');
+    signal data_out : std_logic_vector (7 downto 0) := (others => '0');
     
     signal alu_reg_a : std_logic_vector(7 downto 0) := "00000000";
     signal alu_reg_b : std_logic_vector(7 downto 0) := "00000000";
@@ -204,6 +209,9 @@ begin
     end process;
 
 end Behavioral;
-
 ```  
 
+## PC Complete Testbench
+```vhdl  
+
+```  
