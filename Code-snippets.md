@@ -5,6 +5,7 @@ Jump to the *sections*:
 [Flags](#flags)  
 [Bus](#bus)  
 [Decoding the Instruction](#decoding-the-instruction)   
+[Asynchronous Reset](#async-reset)  
 <br>
 
 ## Common Mistakes  
@@ -126,7 +127,7 @@ signal bus : std_logic_vector (7 downto 0);
 ```  
 <br>
 
-## Decoding the Instruction - K
+## Decoding the Instruction
 
 ```vhdl
 -- Opcode-Felder
@@ -210,7 +211,7 @@ end process;
 ```
 
 
-## ALU CTRL - K & R
+## ALU CTRL
 ```vhdl
 
 --alu control register
@@ -253,7 +254,97 @@ end process;
   end case;
 
 
-```
+```  
+<br>  
 
+## async reset
 
+In order to have an emergency plug if nothing works anymore - there is the async reset. It also functions as a way to start everything from zero.  
+Firstly there was an entire way to long reset process which obviously didn't work because every signal was multiple driven because of that.
+```vhdl  
+  -- -----------------------------async reset-----------------------------|
+    --NOTE: needs to be implemented when using the signals in order to avoid multiple driven signals 
+    ------------------------------------------------------------------------|
+    PROCESS (reset)
+    BEGIN
+        IF reset = '1' THEN
+            --output control flags--|
+            ctrl_pc_l_out <= '0';
+            ctrl_pc_h_out <= '0';
+            ctrl_ir_out <= '0';
+            ctrl_alu_out <= '0';
+            ctrl_ram_out <= '0';
+            ctrl_ar_out <= '0';
+            ctrl_br_out <= '0';
+            ctrl_cr_out <= '0';
+            ctrl_dr_out <= '0';
+            ctrl_er_out <= '0';
+            ctrl_lr_out <= '0';
+            ctrl_hr_out <= '0';
+            ctrl_mr_out <= '0';
 
+            --input control flags--|
+            ctrl_pc_l_in <= '0';
+            ctrl_pc_h_in <= '0';
+            ctrl_ir_in <= '0';
+            ctrl_mar_h_in <= '0';
+            ctrl_mar_l_in <= '0';
+            ctrl_ar_in <= '0';
+            ctrl_br_in <= '0';
+            ctrl_cr_in <= '0';
+            ctrl_dr_in <= '0';
+            ctrl_er_in <= '0';
+            ctrl_lr_in <= '0';
+            ctrl_hr_in <= '0';
+            -- ctrl_mr_in <= '0'; register m is just wiring of h and l and cannot be directly written to
+            ctrl_ram_in <= '0';
+
+            --instruction register--|
+            i_reg <= (OTHERS => '0');
+
+            --general purpose register--|
+            a_reg <= (OTHERS => '0');
+            b_reg <= (OTHERS => '0');
+            c_reg <= (OTHERS => '0');
+            d_reg <= (OTHERS => '0');
+            e_reg <= (OTHERS => '0');
+            l_reg <= (OTHERS => '0');
+            h_reg <= (OTHERS => '0');
+            m_reg <= (OTHERS => '0');
+
+            --bus declaration--|
+            data_bus <= (OTHERS => '0');
+
+            --program counter--|
+            pc <= (OTHERS => '0');
+            ctrl_pc_inc <= '0';
+
+            pc_h <= (OTHERS => '0');
+            pc_l <= (OTHERS => '0');
+            pc_load_h <= '0';
+            pc_load_l <= '0';
+
+            --alu--|
+            alu_reg_a <= (OTHERS => '0');
+            alu_reg_b <= (OTHERS => '0');
+            alu_in_a <= (OTHERS => '0');
+            alu_in_b <= (OTHERS => '0');
+
+            alu_result <= (OTHERS => '0');
+
+            f_overflow <= '0';
+            f_zero <= '0';
+            f_parity <= '0';
+            f_sign <= '0';
+            f_comp <= '0';
+
+            ctrl_alu <= (OTHERS => '0');
+            --control unit--|
+
+            x <= (OTHERS => '0');
+            y <= (OTHERS => '0');
+           z <= (OTHERS => '0');
+        END IF;
+    END PROCESS;
+```  
+And now the async reset is handled in a much simpler way - the signals used in a process are just resetted at the beginning of the process if the asynchronous reset is set.
