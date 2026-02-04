@@ -3,6 +3,10 @@ On this page are the simulated tests documented with the code of the used testbe
 In order to reduce the amount of time spent on troubleshooting every single part such as the ALU, the PC, etc. are being simulated.  
 For simple recreation click on the [Complete Testbench Code](#complete-testbenches) url at the end of every section and follow the instructions.
 
+## Simulations  
+[Alu Simulation](#alu-simulation)  
+[PC Simulation](#pc-simulation)  
+
 
 ## Alu Simulation
 It is possible that you have to comment some unused code of the entire main.vhd but vivado gives you errors where that would be neccessary.  
@@ -102,7 +106,11 @@ The PC simulation is rather short because the pc is simply just counting up ever
 
 
 
-# Complete Testbenches
+# Complete Testbenches  
+[ALU](#alu-complete-testbench)  
+[PC](#pc-complete-testbench)  
+
+
 ## Alu Complete Testbench
 ```vhdl  
 --for ALU testing purposes only
@@ -213,5 +221,88 @@ end Behavioral;
 
 ## PC Complete Testbench
 ```vhdl  
+--for PC testing purposes only
+--In order to test the PC and only the PC, the ctrl_pc_inc has
+--to be declared as a port as followed and the signals have to be removed (commented):
+--ctrl_pc_inc : in std_logic
+--
+
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.STD_LOGIC_ARITH.ALL;
+use IEEE.STD_LOGIC_UNSIGNED.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+
+entity waelderPC_tb is
+end waelderPC_tb;
+
+architecture Behavioral of waelderPC_tb is
+
+ -- Component declaration
+    component waelderMain
+        port (
+            clk : in std_logic;
+            reset : in std_logic;
+            
+            ctrl_pc_inc : in std_logic
+            );
+    end component;
+
+    -- Signal declarations
+    signal clk : std_logic := '0';
+    signal reset : std_logic := '0';
+    
+    signal ctrl_pc_inc : std_logic := '0';
+
+begin
+
+    --Clock generation
+    clk <= not clk after 10 ns;
+
+    -- Instantiate Unit Under Test (UUT)
+    uut: waelderMain
+        port map (
+            clk => clk,
+            reset => reset,
+            
+            ctrl_pc_inc => ctrl_pc_inc
+        );
+
+    -- Stimulus process
+    stim_proc: process
+    begin
+        -- Initialization
+        wait for 10 ns;
+        reset <= '1';
+        wait for 20 ns;
+        reset <= '0';
+        wait for 20ns;
+        --inc pc
+        ctrl_pc_inc <= '1';
+        wait for 20ns;
+        ctrl_pc_inc <= '0';
+        wait for 20ns;
+        --inc pc
+        ctrl_pc_inc <= '1';
+        wait for 20ns;
+        ctrl_pc_inc <= '0';
+        wait for 100ns; --wait longer
+        --inc pc
+        ctrl_pc_inc <= '1';
+        wait for 20ns;
+        ctrl_pc_inc <= '0';
+        wait for 20ns;
+        --inc pc
+        ctrl_pc_inc <= '1';
+        wait for 20ns;
+        ctrl_pc_inc <= '0';
+        
+        
+
+        wait;
+    end process;
+
+end Behavioral;
 
 ```  
